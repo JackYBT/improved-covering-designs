@@ -6,7 +6,7 @@ PART 1. Designs and data: CC0 1.0 Universal (SPDX: CC0-1.0)
 
 Applies to: every file in designs/, records.csv and README.md.
 
-To the extent possible under law, the authors of this package have waived all
+To the extent possible under law, Jack Yuan has waived all
 copyright and related or neighboring rights to these files under the CC0 1.0
 Universal public domain dedication. Its legal text follows below.
 
@@ -145,7 +145,7 @@ Applies to: check_covering.py.
 
 MIT License
 
-Copyright (c) 2026 the authors of this package
+Copyright (c) 2026 Jack Yuan
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

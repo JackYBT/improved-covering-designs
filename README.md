@@ -1,5 +1,7 @@
 # Improved covering designs C(v,k,t)
 
+By Jack Yuan ([@JackYBT](https://github.com/JackYBT)).
+
 This package holds 79 covering designs, each with fewer blocks than the record listed on
 [coveringrepository.com](https://coveringrepository.com), the live successor of the La Jolla
 Covering Repository, when that table was read on 11 December 2026 between 18:58 and 19:03 US
