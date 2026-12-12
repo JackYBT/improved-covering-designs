@@ -2,7 +2,7 @@
 """Exact checker for covering designs C(v,k,t). Python 3.8+, standard library only.
 
 A file is a (v,k,t) covering if every line (block) holds k distinct points from 1..v and every
-t-subset of {1..v} lies inside at least one block.
+t-subset of {1..v} lies inside at least one block. Files may be gzip-compressed (name ending .gz).
 
 Method: each t-subset {c_1 < ... < c_t} of {0..v-1} has a unique rank
     rank = comb(c_1, 1) + comb(c_2, 2) + ... + comb(c_t, t)      (colexicographic order)
@@ -11,8 +11,8 @@ array of length comb(v, t) and then counts unmarked entries. Ranks are built one
 so each t-subset costs one addition and one store.
 
 Usage:
-    python3 check_covering.py designs            check every C_v_k_t__N.txt in the folder
-    python3 check_covering.py FILE.txt ...       files named C_v_k_t__N.txt
+    python3 check_covering.py designs            check every C_v_k_t__N.txt(.gz) in the folder
+    python3 check_covering.py FILE.txt ...       files named C_v_k_t__N.txt or C_v_k_t__N.txt.gz
     python3 check_covering.py V K T FILE         one file, parameters given explicitly
     python3 check_covering.py --selftest         run the built-in examples
 Options:
@@ -22,6 +22,7 @@ Exit status 0 only if every file checked is a valid covering (and, for named fil
 exactly N blocks).
 """
 import argparse
+import gzip
 import os
 import re
 import sys
@@ -31,12 +32,13 @@ from itertools import repeat
 from math import comb
 from typing import List, Optional, Sequence, Tuple
 
-NAME = re.compile(r"^C_(\d+)_(\d+)_(\d+)__(\d+)\.txt$")
+NAME = re.compile(r"^C_(\d+)_(\d+)_(\d+)__(\d+)\.txt(?:\.gz)?$")
 
 
 def read_blocks(path: str) -> List[List[int]]:
     """One block per non-empty line, points separated by whitespace."""
-    with open(path) as handle:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt") as handle:
         return [[int(x) for x in line.split()] for line in handle if line.strip()]
 
 
@@ -93,7 +95,7 @@ def check_file(job: Tuple[str, int, int, int, Optional[int]]) -> Tuple[bool, str
     label = f"C({v},{k},{t}) {os.path.basename(path)}"
     try:
         blocks = read_blocks(path)
-    except (OSError, ValueError) as err:
+    except (OSError, ValueError, EOFError) as err:
         return False, f"FAIL {label}: cannot read ({err})"
     ok, message = check(v, k, t, blocks)
     if ok and expected is not None and len(blocks) != expected:
@@ -142,7 +144,7 @@ def selftest() -> bool:
 
 def main(argv: Sequence[str]) -> int:
     parser = argparse.ArgumentParser(description="Exact checker for covering designs C(v,k,t).")
-    parser.add_argument("args", nargs="*", help="folder or files named C_v_k_t__N.txt, or V K T FILE")
+    parser.add_argument("args", nargs="*", help="folder or files named C_v_k_t__N.txt(.gz), or V K T FILE")
     parser.add_argument("-j", "--jobs", type=int, default=1, help="files checked in parallel")
     parser.add_argument("--selftest", action="store_true", help="run the built-in examples")
     opts = parser.parse_args(argv)
@@ -157,7 +159,7 @@ def main(argv: Sequence[str]) -> int:
     else:
         jobs = jobs_from_paths(opts.args)
     if not jobs:
-        print("no files named C_v_k_t__N.txt found")
+        print("no files named C_v_k_t__N.txt or C_v_k_t__N.txt.gz found")
         return 2
     if opts.jobs > 1:
         with ProcessPoolExecutor(max_workers=opts.jobs) as pool:

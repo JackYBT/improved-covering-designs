@@ -1,22 +1,29 @@
-This package uses two licenses: one for the designs and data, one for the checker program.
+This package uses two licenses: one for the designs and data, one for the programs.
+One file keeps its own third-party license: general-construction/ljcr-archive-designs.tar.gz
+(see the attribution note below).
 
 ================================================================================
 PART 1. Designs and data: CC0 1.0 Universal (SPDX: CC0-1.0)
 ================================================================================
 
-Applies to: every file in designs/, records.csv and README.md.
+Applies to: every design file (designs/, general-construction/designs/,
+search-2026-12-11/designs/), every records.csv, general-construction/MANIFEST.tsv
+and every README.md.
 
 To the extent possible under law, Jack Yuan has waived all
 copyright and related or neighboring rights to these files under the CC0 1.0
 Universal public domain dedication. Its legal text follows below.
 
-Attribution note. Each design here was made by modifying the previous record
-design for the same parameters, taken from the La Jolla Coverings Repository
-archive by Daniel Gordon (Zenodo, doi:10.5281/zenodo.24119701), which is
-licensed CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). The CC0
-dedication covers only the contributions made in this package. Please keep the
-credit to that archive and to each previous record holder (README.md and
-records.csv) when you reuse the designs.
+Attribution note. Many designs here were made by modifying an earlier design,
+and the designs in general-construction/ may contain small designs, taken from
+the La Jolla Coverings Repository archive by Daniel Gordon (Zenodo,
+doi:10.5281/zenodo.24119701), which is licensed CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/). The CC0 dedication covers only
+the contributions made in this package. The archive designs bundled unchanged in
+general-construction/ljcr-archive-designs.tar.gz remain under CC-BY-4.0 and are
+not covered by the CC0 dedication. Please keep the credit to that archive and to
+each previous record holder (README files and records.csv) when you reuse the
+designs.
 
 --------------------------------------------------------------------------------
 CC0 1.0 Universal
@@ -138,10 +145,11 @@ For more information, please see
 
 
 ================================================================================
-PART 2. Checker program: MIT License (SPDX: MIT)
+PART 2. Programs: MIT License (SPDX: MIT)
 ================================================================================
 
-Applies to: check_covering.py.
+Applies to: check_covering.py, general-construction/pg_trace.c and
+general-construction/regenerate.sh.
 
 MIT License
 

@@ -2,10 +2,22 @@
 
 By Jack Yuan ([@JackYBT](https://github.com/JackYBT)).
 
-This package holds 79 covering designs, each with fewer blocks than the record listed on
-[coveringrepository.com](https://coveringrepository.com), the live successor of the La Jolla
-Covering Repository, when that table was read on 11 December 2026 between 18:58 and 19:03 US
-Pacific time. Every design can be checked exactly with one command (below).
+This repository holds three sets of covering designs. Each design has fewer blocks than the record
+listed on [coveringrepository.com](https://coveringrepository.com), the live successor of the La
+Jolla Covering Repository, at the time that table was read. Every design can be checked exactly
+with one command (below).
+
+| folder | designs | how they were found | live table read (US Pacific time) |
+|---|---:|---|---|
+| [`general-construction/`](general-construction/) | 213 | one algebraic construction: hyperplane sections of point sets in a finite projective geometry | 11 December 2026 23:53 to 12 December 00:04 |
+| [`search-2026-12-11/`](search-2026-12-11/) | 66 | local search starting from known designs | 11 December 2026 23:53 to 12 December 00:04 |
+| [`designs/`](designs/) | 79 | local search starting from the previous holders' designs (first release) | 11 December 2026, 18:58 to 19:03 |
+
+The two newer sets came from one-hour timed runs on 11 December 2026 in which AI agents worked on
+the problem, each with the same kind of computer, data and checker. The construction program in
+`general-construction/` was written by Gemini (Google). The designs in `search-2026-12-11/` were
+found by Gemini (61) and Claude (Anthropic, 5). Each folder has its own README that
+explains its method.
 
 ## What is a covering design?
 
@@ -19,7 +31,7 @@ from {1,...,5}: 12, 13 and 23 lie in the first block; 14, 15 and 45 in the secon
 third; 34 and 35 in the fourth. Three blocks cannot do it, because a block of 3 points contains only
 3 pairs and 3 x 3 = 9 is less than 10.
 
-## The improvements
+## First release: the 79 designs in `designs/`
 
 "Previous record" is the size shown on coveringrepository.com at the time given in `records.csv`.
 "Previous holder" is the creator listed with that record; "LJCR" means a construction made
@@ -112,25 +124,29 @@ bounds on C(v,k,t); none is claimed to be optimal.
 
 ## Files
 
-- `designs/C_v_k_t__N.txt`: one design per file, where N is its number of blocks. One block per
+- `general-construction/` and `search-2026-12-11/`: the newer sets, each with its own README,
+  `records.csv` and `designs/` folder. The construction designs are gzip-compressed
+  (`C_v_k_t__N.txt.gz`); the checker reads them directly.
+- `designs/C_v_k_t__N.txt`: one first-release design per file, where N is its number of blocks. One block per
   line, its k points separated by single spaces, in increasing order. **Points are numbered from 1
   to v (1-based).**
-- `records.csv`: one row per design with the columns `v, k, t, previous_record, new_size,
+- `records.csv`: one row per first-release design with the columns `v, k, t, previous_record, new_size,
   previous_holder_as_listed_on_site, checked_live_at_PT` (the time the live table was read for that
   cell, US Pacific time).
 - `check_covering.py`: a standalone exact checker (Python 3.8 or newer, standard library only).
-- `LICENSE`: CC0-1.0 for the designs and data, MIT for the checker.
+- `LICENSE`: CC0-1.0 for the designs and data, MIT for the programs.
 
 ## How to verify
 
 ```
 python3 check_covering.py designs
+python3 check_covering.py -j 8 general-construction/designs search-2026-12-11/designs
 ```
 
-For every file in `designs/` this confirms that each line has k distinct points from 1..v, that the
+For every file in the folders given, this confirms that each line has k distinct points from 1..v, that the
 file has exactly N blocks, and that every one of the C(v,t) possible t-subsets lies in some block. It
-prints one line per file and exits with status 0 only if all files pass. The whole folder takes
-about 2 minutes on one core; add `-j 8` to use 8 processes. One file with explicit parameters:
+prints one line per file and exits with status 0 only if all files pass. The first-release folder
+takes about 2 minutes on one core, and `-j 8` uses 8 processes. One file with explicit parameters:
 `python3 check_covering.py 21 14 8 designs/C_21_14_8__190.txt`. `python3 check_covering.py
 --selftest` runs small built-in cases, including the C(5,3,2) example above and broken designs that
 must be rejected.
@@ -141,10 +157,10 @@ the rank of every t-subset of every block in a byte array and counts what is lef
 largest case here, C(55,19,6) with 3967 blocks, has 107,632,644 t-subsets inside its blocks
 (counted with repeats) to mark among 28,989,675 possible ones; it takes about 6 seconds.
 
-Before release every design also passed a second, separately written checker (in C) that takes each
+Before the first release, every design in `designs/` also passed a second, separately written checker (in C) that takes each
 t-subset in turn and searches the blocks for one containing it.
 
-## How these were found
+## How the first release was found
 
 Each design started from the previous record holder's design for the same (v,k,t), taken from the
 La Jolla Covering Repository archive. We removed a block and repaired the t-subsets left uncovered
@@ -160,20 +176,24 @@ it is shared with them.
   *La Jolla Coverings Repository*, Zenodo, doi:10.5281/zenodo.24119701, licensed CC-BY-4.0.
 - [coveringrepository.com](https://coveringrepository.com), the live successor of the La Jolla
   repository, for the current record table used to check that these designs are new.
-- The search program uses weighted local search, a published method for covering problems; one
+- Gemini (Google) and Claude (Anthropic), the AI agents that wrote the construction and search
+  programs for the two newer sets.
+- The first-release search program uses weighted local search, a published method for covering problems; one
   round of its development drew on the method description of W. van Staden's open-source covering
   design tool (github.com/WynandVStaden/covering-design-records).
 
 ## Status
 
-These designs have not been submitted to coveringrepository.com. Its table changes often: 5
-further designs from the same search had already been overtaken on the site by the time of this
-check and are left out.
+None of these designs has been submitted to coveringrepository.com. Its table changes often.
+Designs already overtaken on the site when the table was read are left out: 5 from the first
+release, and 9 from the newer sets.
 Each record here was current at the time listed in `records.csv`; see the site for the present state.
 
 ## License
 
-The designs, `records.csv` and this README are dedicated to the public domain under CC0-1.0. The
-checker `check_covering.py` is under the MIT License. Both texts are in `LICENSE`, clearly
-separated. The starting designs came from the CC-BY-4.0 archive credited above; please keep that
+The designs, every `records.csv` and the README files are dedicated to the public domain under
+CC0-1.0. The programs (`check_covering.py`, `general-construction/pg_trace.c` and
+`general-construction/regenerate.sh`) are under the MIT License. Both texts are in `LICENSE`, clearly
+separated. The archive designs bundled in `general-construction/ljcr-archive-designs.tar.gz` stay
+under CC-BY-4.0. Starting designs came from the CC-BY-4.0 archive credited above; please keep that
 credit and the credit to the previous holders when you reuse the designs.
